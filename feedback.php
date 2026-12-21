@@ -3,6 +3,8 @@ require_once __DIR__ . '/security.php';
 $errors = [];
 $success = false;
 $name = trim((string) filter_input(INPUT_POST, 'name'));
+$email = trim((string) filter_input(INPUT_POST, 'email'));
+$validEmail = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1, 'max_range' => 5],
 ]);
@@ -16,6 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name === '' || mb_strlen($name) > 50) {
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).';
     }
+
+    if ($validEmail === false || $validEmail === null) {
+    $errors[] = 'Masukkan e-mel yang sah.';
+   }
 
     if (!is_int($rating)) {
         $errors[] = 'Beri penilaian dari 1 hingga 5.';
@@ -49,6 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <p>Nama:
             <input name="name" value="<?= escape($name) ?>">
+        </p>
+
+        <p>E-mel:
+            <input name="email" value="<?= escape($email) ?>">
         </p>
 
         <p>Penilaian (1–5):
