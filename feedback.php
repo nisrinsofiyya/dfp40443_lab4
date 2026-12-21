@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $success = $errors === [];
 }
 ?>
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
